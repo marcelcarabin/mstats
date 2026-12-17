@@ -15,6 +15,8 @@ Mstats is a macOS menu bar app that shows CPU and RAM usage as two small columns
 - macOS 14 or later (`LSMinimumSystemVersion` is 14.0).
 - The Swift compiler (`swiftc`) from Xcode or the Xcode Command Line Tools.
 - Temperature readings depend on Apple silicon HID sensors named `tdie` or `MTR Temp`. If no such sensor exists, the temperature shows as "–" and the warning never triggers.
+- The temperature code uses private IOKit HID functions and sensor names. Apple can change them in a macOS update, which would break the reading.
+- Ad hoc signed builds (what `build.sh` produces) can make launch at login and notifications unreliable, because macOS ties those permissions to the code signature. If either stops working, rebuild and install in the same location, or check System Settings > General > Login Items and Notifications.
 
 ## Build and install
 
@@ -50,3 +52,7 @@ defaults write com.marcel.mstats hotAt 90
 ```
 
 There is no other configuration.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

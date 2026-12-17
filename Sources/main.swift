@@ -38,15 +38,6 @@ func ramUsage() -> Double? {
     return max(0, min(1, pages * page / Double(ProcessInfo.processInfo.physicalMemory)))
 }
 
-/// Used space on the startup disk; free space counts what macOS can purge on demand, as Finder does.
-func diskUsage() -> Double? {
-    let url = URL(fileURLWithPath: "/")
-    guard let v = try? url.resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityForImportantUsageKey]),
-          let total = v.volumeTotalCapacity, total > 0,
-          let free = v.volumeAvailableCapacityForImportantUsage else { return nil }
-    return max(0, min(1, 1 - Double(free) / Double(total)))
-}
-
 // The temperature sensors are HID services read through IOKit calls that have no public header, so they are looked up by name.
 typealias HIDCreate = @convention(c) (CFAllocator?) -> Unmanaged<CFTypeRef>?
 typealias HIDSetMatching = @convention(c) (CFTypeRef, CFDictionary) -> Int32
